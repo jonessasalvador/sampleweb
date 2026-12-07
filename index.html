@@ -1,0 +1,101 @@
+!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lambunao Agri Products</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <img class="logo" src="https://res.cloudinary.com/qxutb8v5/image/upload/v1795875465/file_000000004b2482118319763de865d85d.png" alt="Department of Agriculture logo">
+  <h1 id="title">Lambunao Agri</h1>
+  <button id="hbtn" onclick="go('home')" aria-label="Home">☰</button>
+</header>
+
+<section class="page active" id="home">
+  <h2 style="margin-top:0">Landmark</h2>
+  <div class="hero"><h2>Trusted Agri Supplies for Lambunao farmers</h2></div>
+  <div class="photo"><img alt="Farmers planting rice" src="https://res.cloudinary.com/qxutb8v5/image/upload/v1795875249/Messenger_creation_3438399362999777.jpg"><span>Supporting our local farmers</span></div>
+  <div class="photo"><img alt="Golden rice field" src="https://res.cloudinary.com/qxutb8v5/image/upload/v1795875261/Messenger_creation_1015513777626015.jpg"><span>Beside the Public Market, across the Rural Bank of Lambunao</span></div>
+  <div class="hours"><b>Business hours</b>
+    <div><span>Mon-Sat</span><span>7:00-6:00</span></div>
+    <div><span>Sunday</span><span>8:00-12:00nn</span></div>
+  </div>
+  <div class="menu">
+    <a onclick="go('products')"><i>🌿</i>Products</a>
+    <a onclick="go('guide')"><i>📋</i>Pesticide Guide</a>
+    <a onclick="go('order')"><i>🧾</i>Order/Inquiry</a>
+    <a onclick="go('about')"><i>📍</i>About/Contact</a>
+    <a onclick="go('delivery')"><i>🛵</i>Delivery</a>
+    <a href="tel:0XXXXXXXXXX"><i>☎️</i>Call Store</a>
+  </div>
+</section>
+
+<section class="page" id="products">
+  <input class="search" id="q" placeholder="🔍 Search fertilizer, seeds, pesticide..." oninput="render()">
+  <div class="chips" id="chips"></div>
+  <div class="grid" id="grid"></div>
+  <button class="cartbar" onclick="go('order')">🛒 Cart: <span id="count">0</span> item(s)</button>
+</section>
+
+<section class="page" id="guide">
+  <div class="box">
+    <h2>Dosage by crop type</h2>
+    <em>General label-typical ranges by pesticide class — confirm exact rate against the specific product.</em>
+    <table>
+      <tr><th>Crop type</th><th>Class</th><th>Typical dose*</th><th>PHI</th><th>REI</th></tr>
+      <tr><td>Leafy vegetables</td><td>Insecticide</td><td>1–2 mL/L water</td><td>3–7 d</td><td>12–24 h</td></tr>
+      <tr><td>Leafy vegetables</td><td>Fungicide</td><td>2–3 g/L water</td><td>5–7 d</td><td>12 h</td></tr>
+      <tr><td>Fruiting veg. (tomato, eggplant)</td><td>Insecticide</td><td>1–1.5 mL/L water</td><td>3–5 d</td><td>12–24 h</td></tr>
+      <tr><td>Fruiting vegetables</td><td>Fungicide</td><td>2 g/L water</td><td>7 d</td><td>24 h</td></tr>
+      <tr><td>Rice</td><td>Herbicide</td><td>1.5–2 L/ha</td><td>Pre-plant</td><td>12 h</td></tr>
+      <tr><td>Rice</td><td>Insecticide</td><td>20–30 mL/16 L sprayer</td><td>7–14 d</td><td>24 h</td></tr>
+      <tr><td>Fruit trees (mango, citrus)</td><td>Insecticide</td><td>2 mL/L water</td><td>7–14 d</td><td>24–48 h</td></tr>
+      <tr><td>Fruit trees</td><td>Fungicide</td><td>2–3 g/L water</td><td>7 d</td><td>24 h</td></tr>
+      <tr><td>Root crops (onion, potato)</td><td>Fungicide</td><td>2 g/L water</td><td>7 d</td><td>12 h</td></tr>
+      <tr><td>Corn / maize</td><td>Herbicide</td><td>1–1.5 L/ha</td><td>Pre-emergent</td><td>12 h</td></tr>
+    </table>
+  </div>
+  <div class="note"><h3>⚠ Safety reminder</h3><p>Wear gloves and mask. Spray with the wind at your back, never against it. Wash hands and tools after use.</p></div>
+  <p>Always read the product label and ask a qualified agricultural technician for the correct application instructions.</p>
+</section>
+
+<section class="page" id="order">
+  <p style="font-size:26px">Reserve products or ask a question before you visit.</p>
+  <form onsubmit="send(event)">
+    <label for="n">Full name</label><input id="n" placeholder="Enter your full name" required>
+    <label for="c">Contact number</label><input id="c" type="tel" placeholder="09XXXXXXXXX" required>
+    <label for="p">Product type</label><input id="p" placeholder="Urea 46-0-0">
+    <label for="a">Place order</label><input id="a" placeholder="Barangay, Lambunao, Iloilo">
+    <label for="m">Message (optional)</label><textarea id="m" placeholder="Write your message here..."></textarea>
+    <button class="send" type="submit">Send Inquiry</button>
+    <p class="msg" id="ok"></p>
+  </form>
+</section>
+
+<section class="page" id="about">
+  <h2>Our Story</h2>
+  <p>Lambunao Agri Products has served local farmers for over a decade with genuine pesticides, fertilizer, and insecticides. Fairly priced, reliably stocked, and explained clearly.</p>
+  <h2>Find us</h2>
+  <div class="map">📍</div>
+  <a class="pill" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Public+Market+Lambunao+Iloilo">📍 Poblacion Lambunao, Iloilo</a>
+  <a class="pill" href="tel:0XXXXXXXXXX">📞 0XXXXXXXXXX</a>
+  <a class="pill" target="_blank" rel="noopener" href="https://facebook.com/LAP">🅕 Facebook.com/LAP</a>
+</section>
+
+<section class="page" id="delivery">
+  <p style="font-size:26px">Trusted riders, coverage areas, and estimated delivery time per store here at Lambunao.</p>
+  <div class="rider"><i>👤</i><div><b>Jeph</b><small>Covers: Poblacion Ilaya</small></div></div>
+  <div class="rider"><i>👤</i><div><b>John</b><small>Covers: Poblacion Ilawod</small></div></div>
+  <div class="rider"><i>👤</i><div><b>Samuel</b><small>Covers: Nearby barangays</small></div></div>
+  <div class="note"><h3>ℹ Coverage note</h3><p>Areas beyond municipal boundaries are handled case by case — message the store first.</p></div>
+  <button class="done" onclick="go('home')">Done</button>
+</section>
+
+<footer><span class="back" onclick="go('home')">Back to Home ↑</span><br>Lambunao Agri Products</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
